@@ -248,8 +248,9 @@ internal fun WorkoutChart(
             style = MaterialTheme.typography.labelMedium)
         Text(selected?.let { label(it.value) }.orEmpty(), color = color, style = MaterialTheme.typography.labelLarge)
     }
+    val chartDescription = stringResource(R.string.wchart_description, title, label(min), label(max))
     Canvas(Modifier.fillMaxWidth().height(106.dp).padding(vertical = 6.dp)
-        .semantics { contentDescription = "$title chart, ${label(min)} to ${label(max)}" }
+        .semantics { contentDescription = chartDescription }
         .pointerInput(points, span) {
             detectTapGestures { offset ->
                 val target = (offset.x / size.width * span).toLong()

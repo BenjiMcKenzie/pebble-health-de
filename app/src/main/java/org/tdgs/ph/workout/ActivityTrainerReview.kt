@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import org.tdgs.ph.R
+import org.tdgs.ph.Str
 import org.tdgs.ph.data.Api
 import org.tdgs.ph.data.Repository
 import org.tdgs.ph.planner.PlannerApi
@@ -70,7 +71,7 @@ internal fun ActivityTrainerReview(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                error = e.message ?: "Could not review activity."
+                error = e.message ?: Str.get(R.string.review_failed)
             } finally {
                 busy = false
             }
@@ -126,9 +127,8 @@ internal fun ActivityTrainerReview(
             }
             if (minutes != null && columns != null) {
                 item {
-                    SectionTitle(if (activeClock) "Active minutes" else "Elapsed minutes")
-                    Note(if (activeClock) "Synced heart rate uses active time. Pauses are omitted from this timeline."
-                        else "Minutes without samples are shown as gaps.")
+                    SectionTitle(stringResource(if (activeClock) R.string.review_active_minutes else R.string.review_elapsed_minutes))
+                    Note(stringResource(if (activeClock) R.string.review_note_active else R.string.review_note_elapsed))
                 }
                 items((0 until minutes.length()).toList(), key = { it }) { index ->
                     val row = minutes.getJSONArray(index)
@@ -140,10 +140,10 @@ internal fun ActivityTrainerReview(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.Top,
                     ) {
-                        Text("Minute ${row.getInt(0)}", Modifier.width(88.dp), style = MaterialTheme.typography.labelLarge)
+                        Text(stringResource(R.string.review_minute_n, row.getInt(0)), Modifier.width(88.dp), style = MaterialTheme.typography.labelLarge)
                         Text(buildList {
                             if (row.getInt(1) < 60) add("${row.getInt(1)} s")
-                            addAll(metrics.ifEmpty { listOf("No samples") })
+                            addAll(metrics.ifEmpty { listOf(stringResource(R.string.review_no_samples)) })
                         }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = LocalMetrics.current.muted)
                     }
                     HorizontalDivider()
@@ -156,14 +156,14 @@ internal fun ActivityTrainerReview(
 private fun minuteMetric(key: String, value: Double): String? {
     val n = Fmt.int(value)
     return when (key) {
-        "hr" -> "$n bpm avg"
-        "peak_hr" -> "$n bpm peak"
-        "hr_seconds" -> "$n s HR"
+        "hr" -> Str.get(R.string.review_bpm_avg, n)
+        "peak_hr" -> Str.get(R.string.review_bpm_peak, n)
+        "hr_seconds" -> Str.get(R.string.review_hr_s, n)
         "distance_m" -> "$n m"
-        "gps_seconds" -> "$n s GPS"
-        "steps" -> "$n steps"
-        "active" -> if (value == 1.0) "Active" else "Inactive"
-        "elevation_m" -> "$n m elevation"
+        "gps_seconds" -> Str.get(R.string.review_gps_s, n)
+        "steps" -> Str.get(R.string.review_steps, n)
+        "active" -> Str.get(if (value == 1.0) R.string.review_active else R.string.review_inactive)
+        "elevation_m" -> Str.get(R.string.review_elevation, n)
         else -> null
     }
 }

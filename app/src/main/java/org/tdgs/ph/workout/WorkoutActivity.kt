@@ -32,6 +32,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.booleanResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -167,7 +169,7 @@ private fun WorkoutScreen(repo: Repository, openHistory: Boolean, initialId: Str
         }
     }
 
-    val title = live?.workout?.sport?.label ?: if (detailId != null) "Workout review" else if (history) "Workout history" else "Log workout"
+    val title = live?.workout?.sport?.label ?: stringResource(if (detailId != null) R.string.wo_title_review else if (history) R.string.wo_title_history else R.string.wo_title_log)
     val back = {
         when {
             live != null -> close()
@@ -273,7 +275,7 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
             }
             starting = true
         } catch (_: RuntimeException) {
-            message = "Open the workout screen and try starting again."
+            message = Str.get(R.string.wo_msg_open_screen)
         }
     }
     LaunchedEffect(starting) {
@@ -284,14 +286,14 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
     }
     val scanPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (bluetoothPermissions.all(::granted)) scanning = true
-        else message = "Allow Bluetooth access to find a chest strap."
+        else message = Str.get(R.string.wo_msg_allow_bluetooth)
     }
     val startPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         when {
             gps && !granted(Manifest.permission.ACCESS_FINE_LOCATION) ->
                 message = "Allow precise location for a route, or turn off phone GPS."
             address != null && Build.VERSION.SDK_INT >= 31 && !granted(Manifest.permission.BLUETOOTH_CONNECT) ->
-                message = "Allow Nearby devices for heart rate, or remove the selected strap."
+                message = Str.get(R.string.wo_msg_allow_nearby)
             else -> start()
         }
     }
@@ -299,11 +301,11 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
     fun armWatch() {
         if (!visible) return
         runCatching { WorkoutRecorder.command(context, WorkoutRecorder.ARM) }
-            .onFailure { message = "Could not prepare for a watch start." }
+            .onFailure { message = Str.get(R.string.wo_msg_arm_failed) }
     }
     val armPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (granted(Manifest.permission.ACCESS_FINE_LOCATION)) armWatch()
-        else message = "Allow precise location to prepare for outdoor workouts from the watch."
+        else message = Str.get(R.string.wo_msg_allow_location_arm)
     }
 
     LaunchedEffect(scanning, visible) {
@@ -311,7 +313,7 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
         if (scanning) {
             delay(12_000)
             scanning = false
-            if (found.isEmpty()) message = "No straps found. Put on the strap, turn on Bluetooth, and scan again."
+            if (found.isEmpty()) message = Str.get(R.string.wo_msg_no_straps)
         }
     }
     DisposableEffect(scanning, visible) {
@@ -323,20 +325,20 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
                 val device = result.device
                 val name = result.scanRecord?.deviceName ?: runCatching { device.name }.getOrNull()
                 val suffix = device.address.takeLast(5)
-                found[device.address] = StrapChoice(name ?: "Heart rate sensor ($suffix)", device.address)
+                found[device.address] = StrapChoice(name ?: Str.get(R.string.wo_hr_sensor, suffix), device.address)
             }
 
             override fun onScanFailed(errorCode: Int) {
-                message = "Bluetooth scan failed. Try again."
+                message = Str.get(R.string.wo_msg_scan_failed)
                 scanning = false
             }
         }
         if (scanner == null) {
-            message = "Turn on Bluetooth to find your chest strap."
+            message = Str.get(R.string.wo_msg_bluetooth_off)
             scanning = false
         } else {
             runCatching { scanner.startScan(listOf(heartScanFilter), heartScanSettings, callback) }.onFailure {
-                message = "Could not scan. Check Bluetooth permissions."
+                message = Str.get(R.string.wo_msg_scan_permissions)
                 scanning = false
             }
         }
@@ -366,7 +368,7 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
         item {
             HorizontalDivider()
             Text(stringResource(R.string.act_heart_rate), Modifier.padding(top = 16.dp), style = MaterialTheme.typography.titleMedium)
-            Text(strapName ?: "Use a Bluetooth chest strap, such as Garmin HRM-Pro.")
+            Text(strapName ?: stringResource(R.string.wo_strap_hint))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = {
                     message = null
@@ -403,7 +405,7 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
         }
         item {
             TextButton(onClick = { editingMax = true }) {
-                Text(if (maxBpm == 0) "Set max HR for zones" else "Max heart rate: $maxBpm bpm")
+                Text(if (maxBpm == 0) stringResource(R.string.wo_set_max_hr_zones) else stringResource(R.string.wo_max_hr_bpm, maxBpm))
             }
         }
         item {
@@ -432,8 +434,7 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
             }) { Text(if (autoOpen) stringResource(R.string.wo_auto_open_live_display) else stringResource(R.string.wo_enable_auto_open_live)) }
             Text(stringResource(R.string.wo_allow_display_over_other),
                 style = MaterialTheme.typography.bodySmall)
-            Text(if (armed) "Open Pebble Health Workout on your Pebble and pick a sport."
-                else "Prepare for a watch start before locking your phone. Waits up to one hour.",
+            Text(stringResource(if (armed) R.string.wo_pebble_pick_sport else R.string.wo_prepare_before_lock),
                 style = MaterialTheme.typography.bodySmall)
         }
         if (scanning) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
@@ -454,7 +455,10 @@ private fun Setup(visible: Boolean, watchSport: Sport?) {
                     }
                 }
                 if (required.isEmpty()) start() else startPermission.launch(required.toTypedArray())
-            }) { Text(if (starting) "Starting…" else "Start ${sport.label.lowercase()}") }
+            }) {
+                Text(if (starting) stringResource(R.string.wo_starting) else stringResource(R.string.wo_start_sport,
+                    sport.label.let { if (booleanResource(R.bool.sport_lowercase_in_sentence)) it.lowercase() else it }))
+            }
         }
     }
 }
@@ -486,7 +490,7 @@ private fun Recording(state: LiveWorkout) {
                         Box(Modifier.weight(1f)) { Readout(if (state.heartFromWatch) stringResource(R.string.wo_watch_heart_rate) else stringResource(R.string.act_heart_rate), state.bpm?.let { "$it bpm" } ?: "—") }
                     }
                     state.heartZone?.let { zone ->
-                        Readout(stringResource(R.string.wo_heart_rate_zone), if (zone == 0) "Below zone 1" else "Zone $zone")
+                        Readout(stringResource(R.string.wo_heart_rate_zone), if (zone == 0) stringResource(R.string.wo_below_zone_1) else stringResource(R.string.wo_zone_n, zone))
                     }
                     if (routeMode) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
                         val cycling = state.workout.sport == Sport.cycle
@@ -498,7 +502,7 @@ private fun Recording(state: LiveWorkout) {
                             Readout(if (cycling) stringResource(R.string.wo_avg_speed) else stringResource(R.string.act_avg_pace), avg?.let { livePaceLabel(it, cycling) } ?: "—")
                         }
                     }
-                    if (!strength) Text("${state.laps} laps", style = MaterialTheme.typography.bodySmall)
+                    if (!strength) Text(pluralStringResource(R.plurals.wo_laps_count, state.laps, state.laps), style = MaterialTheme.typography.bodySmall)
                 }
             }
             if (strength) {
@@ -510,9 +514,9 @@ private fun Recording(state: LiveWorkout) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (state.gpsStatus.isNotEmpty()) Text(state.gpsStatus)
                         if (state.strapStatus.isNotEmpty()) Text(state.strapStatus)
-                        state.strapBattery?.let { Text("Chest strap battery: $it%") }
+                        state.strapBattery?.let { Text(stringResource(R.string.wo_strap_battery, it)) }
                         if (state.watchStatus.isNotEmpty()) Text(state.watchStatus)
-                        if (state.mirrorWatch && state.watchStatus != "Live stats on Pebble") {
+                        if (state.mirrorWatch && state.watchStatus != stringResource(R.string.wo_live_stats_on_pebble)) {
                             TextButton(onClick = { command(WorkoutRecorder.OPEN_WATCH) }) { Text(stringResource(R.string.wo_open_pebble_health_workout)) }
                         }
                     }
@@ -571,7 +575,7 @@ private fun History(store: WorkoutStore, refresh: Int, open: (String) -> Unit) {
                     Arrangement.SpaceBetween, Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(entry.title ?: entry.sport.label, style = MaterialTheme.typography.titleMedium)
-                        Text(workoutDate(entry.start) + if (entry.interrupted) " · Interrupted" else "",
+                        Text(workoutDate(entry.start) + if (entry.interrupted) " · " + stringResource(R.string.act_badge_interrupted) else "",
                             style = MaterialTheme.typography.bodySmall)
                     }
                     Text(duration(entry.active), color = MaterialTheme.colorScheme.primary)
@@ -614,11 +618,11 @@ private fun Review(
                         val stream = context.contentResolver.openOutputStream(uri, "wt") ?: error("Document unavailable")
                         stream.bufferedWriter(Charsets.UTF_8).use(recording::writeGpx)
                     }
-                    "GPX saved"
+                    Str.get(R.string.wo_gpx_saved)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
-                    "Could not save GPX. Choose another file location."
+                    Str.get(R.string.wo_gpx_failed)
                 }
                 snackbar.showSnackbar(resultMessage)
             }
@@ -633,11 +637,11 @@ private fun Review(
                     val stream = context.contentResolver.openOutputStream(uri, "wt") ?: error("Document unavailable")
                     stream.bufferedWriter(Charsets.UTF_8).use { recorded.writeStrapCsv(it) }
                 }
-                "Chest strap data saved"
+                Str.get(R.string.wo_strap_csv_saved)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                "Could not save chest strap data."
+                Str.get(R.string.wo_strap_csv_failed)
             }
             snackbar.showSnackbar(message)
         }
@@ -672,12 +676,12 @@ private fun Review(
     val selected = section.takeIf { it in tabs } ?: "Overview"
     Column(Modifier.fillMaxSize()) {
         if (tabs.size > 1) PrimaryTabRow(selectedTabIndex = tabs.indexOf(selected)) {
-            tabs.forEach { tab -> Tab(selected == tab, onClick = { section = tab }, text = { Text(tab) }) }
+            tabs.forEach { tab -> Tab(selected == tab, onClick = { section = tab }, text = { Text(tabLabel(tab)) }) }
         }
         key(selected) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 if (selected == "Overview") item {
-                    Text("${workoutDate(workout.start)} · ${if (workout.manual) "${workout.sport.label} · Manual entry" else workout.sport.label}",
+                    Text(workoutDate(workout.start) + " · " + (if (workout.manual) workout.sport.label + " · " + stringResource(R.string.wo_manual_entry) else workout.sport.label),
                         color = MaterialTheme.colorScheme.primary)
                     Text(workout.title ?: workout.sport.label, style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.SemiBold)
                     Text(if (uploaded) stringResource(R.string.wo_saved_on_this_phone) else stringResource(R.string.wo_saved_on_this_phone_2),
@@ -720,7 +724,7 @@ private fun Review(
                     }
                 }
                 if (selected == "Charts" && series.heart.isNotEmpty()) item {
-                    WorkoutChart("Heart rate", series.heart, workout.active, LocalMetrics.current.heart, gapMs = 5000) { "${it.toInt()} bpm" }
+                    WorkoutChart(stringResource(R.string.act_heart_rate), series.heart, workout.active, LocalMetrics.current.heart, gapMs = 5000) { "${it.toInt()} bpm" }
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
                         Readout(stringResource(R.string.today_average), "${series.averageBpm} bpm")
                         Readout(stringResource(R.string.wo_peak), "${series.heart.maxOf { it.value }.toInt()} bpm")
@@ -728,24 +732,24 @@ private fun Review(
                 }
                 if (selected == "Charts" && detail.heart.any { !it.fromWatch }) item {
                     val beats = remember(detail.heart) { detail.heart.sumOf { it.rrTicks.size } }
-                    if (beats > 0) Text("$beats beat-to-beat intervals recorded")
+                    if (beats > 0) Text(pluralStringResource(R.plurals.wo_beats_recorded, beats, beats))
                     OutlinedButton(onClick = { exportStrap.launch("chest-strap.csv") }) { Text(stringResource(R.string.wo_export_chest_strap_csv)) }
                 }
                 if (selected == "Charts" && series.heart.isNotEmpty()) item { HeartZones(detail.heart) }
                 if (selected == "Charts" && series.pace.isNotEmpty()) item {
                     if (workout.sport == Sport.cycle) {
                         val speeds = remember(series.pace) { series.pace.map { it.copy(value = 3_600_000 / it.value) } }
-                        WorkoutChart("Speed", speeds, workout.active, MaterialTheme.colorScheme.primary) {
+                        WorkoutChart(stringResource(R.string.wo_chart_speed), speeds, workout.active, MaterialTheme.colorScheme.primary) {
                             speed(3600 / it)
                         }
                     } else {
-                        WorkoutChart("Pace", series.pace, workout.active, MaterialTheme.colorScheme.primary, reverse = true) {
+                        WorkoutChart(stringResource(R.string.wo_chart_pace), series.pace, workout.active, MaterialTheme.colorScheme.primary, reverse = true) {
                             duration(it.toLong()) + " /km"
                         }
                     }
                 }
                 if (selected == "Charts" && series.altitude.isNotEmpty()) item {
-                    WorkoutChart("Elevation", series.altitude, workout.active, MaterialTheme.colorScheme.tertiary) { "${it.toInt()} m" }
+                    WorkoutChart(stringResource(R.string.wo_chart_elevation), series.altitude, workout.active, MaterialTheme.colorScheme.tertiary) { "${it.toInt()} m" }
                 }
                 if (selected == "Splits" && series.splits.isNotEmpty()) item {
                     Text(stringResource(R.string.wo_kilometre_splits), style = MaterialTheme.typography.titleLarge)
@@ -759,12 +763,12 @@ private fun Review(
                         val previous = detail.laps.getOrNull(index - 1) ?: Lap(0, 0.0)
                         val time = lap.active - previous.active
                         if (time <= 0) null else index + 1 to (duration(time) + "  ·  " + distance(lap.meters - previous.meters))
-                    }.forEach { (number, summary) -> BreakdownRow("Lap $number", summary) }
+                    }.forEach { (number, summary) -> BreakdownRow(stringResource(R.string.wo_lap_n, number), summary) }
                 }
                 if (selected == "Sets") item {
                     Text(stringResource(R.string.wo_strength_sets), style = MaterialTheme.typography.titleLarge)
                     detail.sets.forEachIndexed { index, set ->
-                        BreakdownRow("${index + 1}. ${set.exercise}", "${set.reps} reps" + (set.kg?.let { "  ·  $it kg" } ?: ""))
+                        BreakdownRow("${index + 1}. ${set.exercise}", pluralStringResource(R.plurals.wo_reps, set.reps, set.reps) + (set.kg?.let { "  ·  $it kg" } ?: ""))
                     }
                 }
                 if (selected == "Overview") item { TrainerReviewEntry { showTrainerReview(true) } }
@@ -777,13 +781,13 @@ private fun Review(
                     Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                         Text(stringResource(R.string.wo_perceived_effort))
                         TextButton(enabled = !busy, onClick = { effort = true }) {
-                            Text(workout.rpe?.let { "$it / 10" } ?: "Add effort")
+                            Text(workout.rpe?.let { "$it / 10" } ?: stringResource(R.string.wo_add_effort))
                         }
                     }
                     if (!uploaded) {
-                        Text(if (busy) "Saved on this phone. Dashboard sync queued."
-                            else if (uploadFailed) "Saved on this phone. Check Dashboard sign-in in Settings to sync."
-                            else "Saved on this phone. Dashboard sync runs in the background.")
+                        Text(stringResource(if (busy) R.string.wo_saved_queued
+                            else if (uploadFailed) R.string.wo_saved_check_signin
+                            else R.string.wo_saved_background))
                     }
                     TextButton(enabled = !busy && workout.active >= 1000, onClick = {
                         WorkoutUploadWorker.enqueue(context, id)
@@ -857,12 +861,12 @@ private fun HeartZones(heart: List<Pulse>) {
     var editing by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         Text(stringResource(R.string.wo_heart_rate_zones), style = MaterialTheme.typography.titleLarge)
-        TextButton(onClick = { editing = true }) { Text(if (maxBpm == 0) "Set max HR" else "$maxBpm bpm max") }
+        TextButton(onClick = { editing = true }) { Text(if (maxBpm == 0) stringResource(R.string.wo_set_max_hr) else stringResource(R.string.wo_max_bpm, maxBpm)) }
     }
     if (maxBpm in 100..240) {
         val seconds = remember(heart, maxBpm) { zoneSeconds(heart, maxBpm) }
         val total = seconds.sum()
-        val labels = listOf("Below 50%", "50–59%", "60–69%", "70–79%", "80–89%", "90% and above")
+        val labels = listOf(stringResource(R.string.wo_zone_below_50), "50–59%", "60–69%", "70–79%", "80–89%", stringResource(R.string.wo_zone_90_up))
         for ((index, label) in labels.withIndex()) {
             Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), Arrangement.SpaceBetween) {
                 Text(label)
@@ -919,3 +923,11 @@ private fun Readout(label: String, value: String) {
 
 private val shortDate = DateTimeFormatter.ofPattern("EEE, d MMM yyyy · HH:mm")
 private fun workoutDate(epoch: Long) = shortDate.format(Instant.ofEpochMilli(epoch).atZone(ZoneId.systemDefault()))
+
+@Composable
+private fun tabLabel(tab: String): String = stringResource(when (tab) {
+    "Charts" -> R.string.wo_tab_charts
+    "Splits" -> R.string.wo_tab_splits
+    "Sets" -> R.string.wo_tab_sets
+    else -> R.string.wo_tab_overview
+})

@@ -12,8 +12,10 @@ object Str {
         app = context.applicationContext
     }
 
-    fun get(@StringRes id: Int, vararg args: Any): String = app.getString(id, *args)
+    // JVM unit tests run without a Context; they only need a placeholder instead of a crash.
+    fun get(@StringRes id: Int, vararg args: Any): String =
+        if (::app.isInitialized) app.getString(id, *args) else "string#$id"
 
     fun plural(@PluralsRes id: Int, count: Int, vararg args: Any): String =
-        app.resources.getQuantityString(id, count, *args)
+        if (::app.isInitialized) app.resources.getQuantityString(id, count, *args) else "plural#$id"
 }

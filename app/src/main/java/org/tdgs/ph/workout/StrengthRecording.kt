@@ -12,6 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -48,7 +49,7 @@ internal fun StrengthRecording(state: LiveWorkout) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.str_set_log), style = MaterialTheme.typography.titleLarge)
-                Text("${state.sets} logged", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.str_logged, state.sets), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }
             if (favorites.isNotEmpty()) {
                 Text(stringResource(R.string.str_favorites), style = MaterialTheme.typography.labelLarge)
@@ -96,7 +97,7 @@ internal fun StrengthRecording(state: LiveWorkout) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         weightPresets.forEach { preset ->
                             FilterChip(selected = kilos == preset.toDouble(), onClick = { weight = preset },
-                                label = { Text("$preset kg") })
+                                label = { Text(stringResource(R.string.str_preset_kg, preset)) })
                         }
                     }
                     val repCount = reps.toIntOrNull()
@@ -108,10 +109,10 @@ internal fun StrengthRecording(state: LiveWorkout) {
                             putExtra("kg", kilos ?: Double.NaN)
                             putExtra("count", count)
                         }
-                    }) { Text(if (count == 1) "Log set" else "Log $count sets") }
+                    }) { Text(pluralStringResource(R.plurals.str_log_sets, count, count)) }
                     state.lastSet?.takeIf { it.exercise == state.exercise }?.let {
-                        val load = it.kg?.let { kg -> " at ${org.tdgs.ph.ui.Fmt.dec(kg, 2)} kg" }.orEmpty()
-                        Text("Last logged: ${it.reps} reps$load", style = MaterialTheme.typography.bodySmall)
+                        val load = it.kg?.let { kg -> " " + stringResource(R.string.str_last_at, org.tdgs.ph.ui.Fmt.dec(kg, 2)) }.orEmpty()
+                        Text(stringResource(R.string.str_last_logged, pluralStringResource(R.plurals.str_last_reps, it.reps, it.reps), load), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
@@ -131,7 +132,7 @@ internal fun StrengthRest(state: LiveWorkout) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.str_set_rest), style = MaterialTheme.typography.titleMedium)
             if (state.restSeconds > 0 || state.restComplete) {
-                Text(if (state.restComplete) "Rest complete" else "${state.restSeconds / 60}:${(state.restSeconds % 60).toString().padStart(2, '0')}",
+                Text(if (state.restComplete) stringResource(R.string.str_rest_complete) else "${state.restSeconds / 60}:${(state.restSeconds % 60).toString().padStart(2, '0')}",
                     Modifier.semantics { if (state.restComplete) liveRegion = LiveRegionMode.Polite },
                     style = MaterialTheme.typography.headlineMedium)
                 OutlinedButton(onClick = { start(0) }) { Text(if (state.restComplete) stringResource(R.string.str_dismiss) else stringResource(R.string.str_cancel_rest)) }
@@ -145,7 +146,7 @@ internal fun StrengthRest(state: LiveWorkout) {
                     }
                 }
                 FilledTonalButton(enabled = !state.paused, modifier = Modifier.fillMaxWidth(), onClick = { start(preset) }) {
-                    Text("Start $preset s rest")
+                    Text(stringResource(R.string.str_start_rest, preset))
                 }
             }
         }
@@ -170,7 +171,7 @@ private fun ExercisePicker(favorites: Set<String>, dismiss: () -> Unit, select: 
                     }
                 }
                 if (query.isNotEmpty() && matches.none { it.equals(query, ignoreCase = true) }) item {
-                    TextButton(onClick = { select(query) }) { Text("Use “$query”") }
+                    TextButton(onClick = { select(query) }) { Text(stringResource(R.string.str_use_query, query)) }
                 }
             }
         }

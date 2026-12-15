@@ -376,7 +376,7 @@
     <string name="insights_ai_briefing">AI briefing</string>
     <string name="insights_showing_saved">Showing saved patterns through %1$s.</string>
     <string name="insights_personal_baselines">Personal baselines</string>
-    <string name="insights_baselines_note">Compare the last 7 completed days with the preceding 28. Step and active-minute totals require at least 75%% recording coverage for that field.</string>
+    <string name="insights_baselines_note" formatted="false">Compare the last 7 completed days with the preceding 28. Step and active-minute totals require at least 75% recording coverage for that field.</string>
     <string name="insights_hide_metric">Hide %1$s</string>
     <string name="insights_view_metric">View %1$s</string>
     <string name="insights_pull_briefing">Pull to load your briefing.</string>
@@ -637,4 +637,207 @@
     <string name="trainer_send_message">Send message</string>
     <string name="trainer_suggest_plans">Suggest plans</string>
     <string name="trainer_propose_a_reschedule">Propose a reschedule</string>
+
+    <!-- Workout screen -->
+    <string name="wo_title_review">Workout review</string>
+    <string name="wo_title_history">Workout history</string>
+    <string name="wo_title_log">Log workout</string>
+    <string name="wo_msg_open_screen">Open the workout screen and try starting again.</string>
+    <string name="wo_msg_allow_bluetooth">Allow Bluetooth access to find a chest strap.</string>
+    <string name="wo_msg_allow_nearby">Allow Nearby devices for heart rate, or remove the selected strap.</string>
+    <string name="wo_msg_arm_failed">Could not prepare for a watch start.</string>
+    <string name="wo_msg_allow_location_arm">Allow precise location to prepare for outdoor workouts from the watch.</string>
+    <string name="wo_msg_no_straps">No straps found. Put on the strap, turn on Bluetooth, and scan again.</string>
+    <string name="wo_hr_sensor">Heart rate sensor (%1$s)</string>
+    <string name="wo_msg_scan_failed">Bluetooth scan failed. Try again.</string>
+    <string name="wo_msg_bluetooth_off">Turn on Bluetooth to find your chest strap.</string>
+    <string name="wo_msg_scan_permissions">Could not scan. Check Bluetooth permissions.</string>
+    <string name="wo_strap_hint">Use a Bluetooth chest strap, such as Garmin HRM-Pro.</string>
+    <string name="wo_set_max_hr_zones">Set max HR for zones</string>
+    <string name="wo_max_hr_bpm">Max heart rate: %1$s bpm</string>
+    <string name="wo_pebble_pick_sport">Open Pebble Health Workout on your Pebble and pick a sport.</string>
+    <string name="wo_prepare_before_lock">Prepare for a watch start before locking your phone. Waits up to one hour.</string>
+    <string name="wo_starting">Starting…</string>
+    <string name="wo_start_sport">Start %1$s</string>
+    <string name="wo_below_zone_1">Below zone 1</string>
+    <string name="wo_zone_n">Zone %1$s</string>
+    <string name="wo_strap_battery">Chest strap battery: %1$s%%</string>
+    <string name="wo_tab_overview">Overview</string>
+    <string name="wo_tab_charts">Charts</string>
+    <string name="wo_tab_splits">Splits</string>
+    <string name="wo_tab_sets">Sets</string>
+    <string name="wo_gpx_saved">GPX saved</string>
+    <string name="wo_gpx_failed">Could not save GPX. Choose another file location.</string>
+    <string name="wo_strap_csv_saved">Chest strap data saved</string>
+    <string name="wo_strap_csv_failed">Could not save chest strap data.</string>
+    <string name="wo_manual_entry">Manual entry</string>
+    <string name="wo_chart_speed">Speed</string>
+    <string name="wo_chart_pace">Pace</string>
+    <string name="wo_chart_elevation">Elevation</string>
+    <string name="wo_lap_n">Lap %1$s</string>
+    <string name="wo_add_effort">Add effort</string>
+    <string name="wo_saved_queued">Saved on this phone. Dashboard sync queued.</string>
+    <string name="wo_saved_check_signin">Saved on this phone. Check Dashboard sign-in in Settings to sync.</string>
+    <string name="wo_saved_background">Saved on this phone. Dashboard sync runs in the background.</string>
+    <string name="wo_set_max_hr">Set max HR</string>
+    <string name="wo_max_bpm">%1$s bpm max</string>
+    <string name="wchart_description">%1$s chart, %2$s to %3$s</string>
+    <string name="wo_zone_below_50" formatted="false">Below 50%</string>
+    <string name="wo_zone_90_up" formatted="false">90% and above</string>
+    <plurals name="wo_laps_count">
+        <item quantity="one">%1$d lap</item>
+        <item quantity="other">%1$d laps</item>
+    </plurals>
+    <plurals name="wo_beats_recorded">
+        <item quantity="one">%1$d beat-to-beat interval recorded</item>
+        <item quantity="other">%1$d beat-to-beat intervals recorded</item>
+    </plurals>
+    <plurals name="wo_reps">
+        <item quantity="one">%1$d rep</item>
+        <item quantity="other">%1$d reps</item>
+    </plurals>
+
+    <!-- Workout screen -->
+
+
+
+    <!-- Workout screen -->
+
+
+
+    <!-- Workout recording, watch and review -->
+    <string name="review_up_to_48h">Trainer review supports activities up to 48 hours.</string>
+    <string name="review_failed">Could not review activity.</string>
+    <string name="review_active_minutes">Active minutes</string>
+    <string name="review_elapsed_minutes">Elapsed minutes</string>
+    <string name="review_note_active">Synced heart rate uses active time. Pauses are omitted from this timeline.</string>
+    <string name="review_note_elapsed">Minutes without samples are shown as gaps.</string>
+    <string name="review_minute_n">Minute %1$s</string>
+    <string name="review_no_samples">No samples</string>
+    <string name="review_bpm_avg">%1$s bpm avg</string>
+    <string name="review_bpm_peak">%1$s bpm peak</string>
+    <string name="review_hr_s">%1$s s HR</string>
+    <string name="review_gps_s">%1$s s GPS</string>
+    <string name="review_steps">%1$s steps</string>
+    <string name="review_active">Active</string>
+    <string name="review_inactive">Inactive</string>
+    <string name="review_elevation">%1$s m elevation</string>
+    <string name="remove_restore">Restore activity</string>
+    <string name="remove_from_dashboard">Remove from dashboard</string>
+    <string name="remove_restore_text">Return this activity to your history and training totals.</string>
+    <string name="remove_hide_text">Hide this activity from history and training totals. You can restore it from Show removed.</string>
+    <string name="remove_failed">Could not update activity.</string>
+    <string name="str_logged">%1$s logged</string>
+    <string name="str_log_set">Log set</string>
+    <string name="str_last_logged">Last logged: %1$s%2$s</string>
+    <string name="str_last_at">at %1$s kg</string>
+    <string name="str_rest_complete">Rest complete</string>
+    <string name="str_start_rest">Start %1$s s rest</string>
+    <string name="str_use_query">Use “%1$s”</string>
+    <string name="strap_unavailable">Strap unavailable. Reconnecting…</string>
+    <string name="strap_connecting">Connecting to chest strap…</string>
+    <string name="strap_no_permission">Bluetooth permission unavailable</string>
+    <string name="strap_disconnected">Chest strap disconnected. Reconnecting…</string>
+    <string name="strap_no_services">Could not read chest strap services</string>
+    <string name="strap_no_hr_service">Heart rate service unavailable</string>
+    <string name="strap_no_subscribe">Could not subscribe to heart rate</string>
+    <string name="strap_connected">Chest strap connected</string>
+    <string name="install_using">Using %1$s</string>
+    <string name="install_use">Use %1$s</string>
+    <string name="install_open_failed">Could not open the watch app in the selected Pebble app.</string>
+    <string name="live_unavailable">Watch connection unavailable. Check Settings → Workouts.</string>
+    <string name="live_no_watch">No connected watch reported. Check PebbleKit 2 in your watch app.</string>
+    <string name="live_reinstall">Reinstall Pebble Health Workout and allow Pebble Health in your watch companion.</string>
+    <string name="live_open_watch_app">Open Pebble Health Workout on your Pebble.</string>
+    <string name="live_waiting_ack">Waiting for the watch to acknowledge live stats…</string>
+    <string name="gps_recording">GPS recording</string>
+    <string name="gps_waiting">Waiting for GPS…</string>
+    <string name="gps_paused">GPS paused</string>
+    <string name="gps_no_permission">Precise location permission unavailable</string>
+    <string name="gps_turn_on">Turn on phone location</string>
+    <string name="gps_unavailable">Phone GPS unavailable</string>
+    <string name="rec_watch_failed">Watch connection failed. Check Settings → Workouts.</string>
+    <string name="rec_arm_failed">Could not prepare for a watch start. Open Record workout and try again.</string>
+    <string name="rec_start_failed">Android could not start recording. Check workout permissions and try again.</string>
+    <string name="rec_opening_watch">Opening Pebble Health Workout on Pebble…</string>
+    <string name="rec_discarded">Workout discarded.</string>
+    <string name="rec_storage_failed">Recording stopped because the workout could not be written to storage.</string>
+    <string name="rec_channel_recording">Workout recording</string>
+    <string name="rec_channel_rest">Strength rest timer</string>
+    <string name="rec_rest_title">Rest complete</string>
+    <string name="rec_rest_text">Ready for your next set.</string>
+    <string name="rec_ready_for_watch">Ready for watch start</string>
+    <string name="rec_open_pebble">Open Pebble Health Workout on your Pebble to start.</string>
+    <string name="rec_workout_paused">Workout paused</string>
+    <string name="rec_workout_recording">Workout recording</string>
+    <string name="watchcmd_channel">Workout prompts</string>
+    <string name="watchcmd_walk">Walk detected</string>
+    <string name="watchcmd_run">Run detected</string>
+    <string name="watchcmd_sport">%1$s detected</string>
+    <string name="watchcmd_tap">Tap to record on your phone</string>
+    <string name="watchcmd_big">Start recording on your phone to add GPS and your chest strap. Press Start on your watch, or open this prompt.</string>
+    <string name="watchcmd_start">Start</string>
+    <string name="watchcmd_not_now">Not now</string>
+    <string name="log_synced">%1$s · Synced to dashboard</string>
+    <string name="upload_connect_failed">Could not connect to the dashboard. Reopen this screen to retry.</string>
+    <string name="upload_could_not_connect">Could not connect.</string>
+    <string name="sport_running">Running</string>
+    <string name="sport_hiking">Hiking</string>
+    <string name="sport_walking">Walking</string>
+    <string name="sport_cycling">Cycling</string>
+    <string name="sport_strength">Strength</string>
+    <string name="sport_tennis">Tennis</string>
+    <string name="sport_rowing">Rowing</string>
+    <string name="sport_yoga">Yoga</string>
+    <string name="sport_beat_saber">Beat Saber</string>
+    <string name="sport_other">Other workout</string>
+    <plurals name="str_log_sets">
+        <item quantity="one">Log set</item>
+        <item quantity="other">Log %1$d sets</item>
+    </plurals>
+    <plurals name="str_last_reps">
+        <item quantity="one">%1$d rep</item>
+        <item quantity="other">%1$d reps</item>
+    </plurals>
+    <string name="str_preset_kg">%1$s kg</string>
+
+    <!-- Planner -->
+    <string name="plan_section_calendar">Calendar</string>
+    <string name="plan_section_trainer">Trainer</string>
+    <string name="plan_request_failed">Planner request failed.</string>
+    <string name="plan_doc_unavailable">Could not open the selected document.</string>
+    <string name="plan_calendar_exported">Calendar exported.</string>
+    <string name="plan_no_calendar_app">No calendar app is available. Use Export .ics.</string>
+    <string name="plan_model_ok">Trainer model responded.</string>
+    <string name="plan_ntfy_sent">Test notification sent.</string>
+    <string name="plan_saved">Saved.</string>
+    <string name="plan_f_priorities">Priorities</string>
+    <string name="plan_f_activities">Activities and equipment</string>
+    <string name="plan_f_goals">Goals</string>
+    <string name="plan_f_availability">Availability</string>
+    <string name="plan_f_timezone">Timezone</string>
+    <string name="plan_f_morning">Morning reminder (HH:MM)</string>
+    <string name="plan_f_topic">Topic (blank generates a private topic)</string>
+    <string name="plan_f_model">Model</string>
+    <string name="plan_ntfy_toast">Open the ntfy app and add this topic.</string>
+    <string name="status_unconfirmed">Unconfirmed</string>
+    <string name="status_planned">Planned</string>
+    <string name="status_skipped">Skipped</string>
+    <string name="status_rescheduled">Rescheduled</string>
+    <string name="cal_month">Month</string>
+    <string name="cal_week">Week</string>
+    <string name="cal_agenda">Agenda</string>
+    <string name="cal_prev_week">Previous week</string>
+    <string name="cal_prev_month">Previous month</string>
+    <string name="cal_next_week">Next week</string>
+    <string name="cal_next_month">Next month</string>
+    <string name="cal_scheduled">Scheduled</string>
+    <string name="cal_recorded">Recorded</string>
+    <string name="cal_today_suffix">today</string>
+    <string name="cal_n_scheduled">%1$d scheduled</string>
+    <string name="cal_n_recorded">%1$d recorded</string>
+    <string name="cal_effort">Effort %1$s/10</string>
+    <string name="planner_login_required">Sign in to your Pebble Health dashboard account.</string>
+    <string name="planner_bad_login">Invalid username or password.</string>
+    <string name="planner_http_failed">Planner request failed (HTTP %1$d).</string>
 </resources>

@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.tdgs.ph.R
+import org.tdgs.ph.Str
 import org.tdgs.ph.data.Api
 import org.tdgs.ph.data.Repository
 import org.tdgs.ph.planner.PlannerApi
@@ -42,7 +43,7 @@ internal fun WorkoutUploadDialog(repo: Repository, close: () -> Unit) {
         } catch (_: PlannerLoginRequired) {
             signIn = true
         } catch (_: Exception) {
-            error = "Could not connect to the dashboard. Reopen this screen to retry."
+            error = Str.get(R.string.upload_connect_failed)
         } finally {
             busy = false
         }
@@ -68,7 +69,7 @@ internal fun WorkoutUploadDialog(repo: Repository, close: () -> Unit) {
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {
-                                error = e.message ?: "Could not connect."
+                                error = e.message ?: Str.get(R.string.upload_could_not_connect)
                             } finally {
                                 busy = false
                             }

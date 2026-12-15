@@ -1,5 +1,6 @@
 package org.tdgs.ph.planner
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 import org.tdgs.ph.R
+import org.tdgs.ph.Str
 import org.tdgs.ph.ui.components.CardHeader
 import org.tdgs.ph.ui.components.Note
 import org.tdgs.ph.ui.components.PhCard
@@ -57,7 +59,11 @@ import java.time.format.FormatStyle
 import java.time.temporal.WeekFields
 import java.util.Locale
 
-internal enum class CalendarView(val label: String) { MONTH("Month"), WEEK("Week"), AGENDA("Agenda") }
+internal enum class CalendarView(@StringRes private val labelRes: Int) {
+    MONTH(R.string.cal_month), WEEK(R.string.cal_week), AGENDA(R.string.cal_agenda);
+
+    val label: String get() = Str.get(labelRes)
+}
 
 internal fun LocalDate.startOfWeek(locale: Locale): LocalDate =
     with(WeekFields.of(locale).dayOfWeek(), 1)
@@ -104,12 +110,12 @@ internal fun PlannerCalendarHeader(
         PhCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                val unit = if (view == CalendarView.WEEK) "week" else "month"
+                val week = view == CalendarView.WEEK
                 IconButton(onClick = { selectDay(if (view == CalendarView.WEEK) day.minusWeeks(1) else day.minusMonths(1)) }) {
-                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Previous $unit")
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(if (week) R.string.cal_prev_week else R.string.cal_prev_month))
                 }
                 IconButton(onClick = { selectDay(if (view == CalendarView.WEEK) day.plusWeeks(1) else day.plusMonths(1)) }) {
-                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Next $unit")
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(if (week) R.string.cal_next_week else R.string.cal_next_month))
                 }
             }
             if (view != CalendarView.AGENDA) {
@@ -138,8 +144,8 @@ internal fun PlannerCalendarHeader(
                     Modifier.padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    CalendarLegend("Scheduled", LocalMetrics.current.steps)
-                    CalendarLegend("Recorded", LocalMetrics.current.readiness)
+                    CalendarLegend(stringResource(R.string.cal_scheduled), LocalMetrics.current.steps)
+                    CalendarLegend(stringResource(R.string.cal_recorded), LocalMetrics.current.readiness)
                 }
             }
         }
@@ -176,9 +182,9 @@ private fun CalendarDay(
     val selected = date == day
     val label = buildString {
         append(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)))
-        if (date == today) append(", today")
-        if (scheduled > 0) append(", $scheduled scheduled")
-        if (recorded > 0) append(", $recorded recorded")
+        if (date == today) append(", ").append(stringResource(R.string.cal_today_suffix))
+        if (scheduled > 0) append(", ").append(stringResource(R.string.cal_n_scheduled, scheduled))
+        if (recorded > 0) append(", ").append(stringResource(R.string.cal_n_recorded, recorded))
     }
     Column(
         modifier.clip(RoundedCornerShape(10.dp))
@@ -232,7 +238,7 @@ internal fun CalendarWorkoutCard(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
                 CardHeader(
-                    if (entry.recorded) "Recorded" else workoutStatus(workout),
+                    if (entry.recorded) stringResource(R.string.cal_recorded) else workoutStatus(workout),
                     if (entry.recorded) Icons.Rounded.Timeline else Icons.Rounded.DateRange,
                     if (entry.recorded) metrics.readiness else metrics.steps,
                     chevron = false,
@@ -257,7 +263,7 @@ internal fun CalendarWorkoutCard(
                 val distance = workout.optJSONObject("metrics")?.optDouble("distance_m")?.takeIf { it.isFinite() }
                 val stats = listOfNotNull(
                     distance?.let { String.format(locale, "%.2f km", it / 1000) },
-                    if (workout.isNull("rpe")) null else "Effort ${workout.optInt("rpe")}/10",
+                    if (workout.isNull("rpe")) null else stringResource(R.string.cal_effort, workout.optInt("rpe")),
                 )
                 if (stats.isNotEmpty()) Note(stats.joinToString(" · "))
             }

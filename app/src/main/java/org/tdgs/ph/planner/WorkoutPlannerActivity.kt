@@ -10,6 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,7 +34,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.res.stringResource
 import org.tdgs.ph.R
+import org.tdgs.ph.Str
 import org.tdgs.ph.ui.Fmt
+import org.tdgs.ph.ui.ServerText
 import org.tdgs.ph.ui.components.Note
 import org.tdgs.ph.ui.components.Segmented
 import androidx.compose.foundation.layout.Arrangement
@@ -122,7 +125,11 @@ internal class WorkoutPlannerActivity : ComponentActivity() {
     }
 }
 
-private enum class Section(val label: String) { CALENDAR("Calendar"), TRAINER("Trainer"), SETTINGS("Settings") }
+private enum class Section(@StringRes private val labelRes: Int) {
+    CALENDAR(R.string.plan_section_calendar), TRAINER(R.string.plan_section_trainer), SETTINGS(R.string.tab_settings);
+
+    val label: String get() = Str.get(labelRes)
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -159,7 +166,7 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                notice = error.message ?: "Planner request failed."
+                notice = error.message ?: Str.get(R.string.plan_request_failed)
             } finally {
                 busy = false
             }
@@ -178,9 +185,9 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
             val content = api.calendar()
             withContext(Dispatchers.IO) {
                 context.contentResolver.openOutputStream(destination)?.use { it.write(content.toByteArray()) }
-                    ?: error("Could not open the selected document.")
+                    ?: error(Str.get(R.string.plan_doc_unavailable))
             }
-            notice = "Calendar exported."
+            notice = Str.get(R.string.plan_calendar_exported)
         }
     }
 
@@ -370,7 +377,7 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
                                     try {
                                         context.startActivity(insert)
                                     } catch (_: ActivityNotFoundException) {
-                                        notice = "No calendar app is available. Use Export .ics."
+                                        notice = Str.get(R.string.plan_no_calendar_app)
                                     }
                                 },
                             )
@@ -394,9 +401,9 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
                 Section.SETTINGS -> item {
                     PlannerSettings(data, busy) { action, values -> send(action, *values.toTypedArray(), done = {
                         notice = when (action) {
-                            "test_model" -> "Trainer model responded."
-                            "ntfy_test" -> "Test notification sent."
-                            else -> "Saved."
+                            "test_model" -> Str.get(R.string.plan_model_ok)
+                            "ntfy_test" -> Str.get(R.string.plan_ntfy_sent)
+                            else -> Str.get(R.string.plan_saved)
                         }
                     }) }
                 }
@@ -441,7 +448,7 @@ internal fun PlannerLogin(busy: Boolean, login: (String, String) -> Unit) {
 internal fun workoutStatus(workout: JSONObject): String {
     val status = workout.optString("status", "planned")
     return if (status == "planned" && workout.optLong("end_ms", Long.MAX_VALUE) <= System.currentTimeMillis())
-        "Unconfirmed" else status.replaceFirstChar(Char::uppercase)
+        Str.get(R.string.status_unconfirmed) else ServerText.workoutStatus(status)
 }
 
 @Composable
@@ -572,12 +579,12 @@ private fun PlannerSettings(data: JSONObject, busy: Boolean, submit: (String, Li
         PhCard {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.plan_goals_and_schedule), style = MaterialTheme.typography.titleMedium)
-                PlannerField(priorities, { priorities = it }, "Priorities")
-                PlannerField(activities, { activities = it }, "Activities and equipment")
-                PlannerField(goals, { goals = it }, "Goals")
-                PlannerField(availability, { availability = it }, "Availability")
-                PlannerField(timezone, { timezone = it }, "Timezone")
-                PlannerField(morning, { morning = it }, "Morning reminder (HH:MM)")
+                PlannerField(priorities, { priorities = it }, stringResource(R.string.plan_f_priorities))
+                PlannerField(activities, { activities = it }, stringResource(R.string.plan_f_activities))
+                PlannerField(goals, { goals = it }, stringResource(R.string.plan_f_goals))
+                PlannerField(availability, { availability = it }, stringResource(R.string.plan_f_availability))
+                PlannerField(timezone, { timezone = it }, stringResource(R.string.plan_f_timezone))
+                PlannerField(morning, { morning = it }, stringResource(R.string.plan_f_morning))
                 Row { Checkbox(followUp, { followUp = it }); Text(stringResource(R.string.plan_follow_up_one_hour), Modifier.padding(top = 12.dp)) }
                 Button(enabled = !busy, onClick = {
                     submit("setup", listOf("priorities" to priorities, "activities" to activities, "goals" to goals,
@@ -592,7 +599,7 @@ private fun PlannerSettings(data: JSONObject, busy: Boolean, submit: (String, Li
                 else {
                     Text("In ntfy, subscribe to this topic on ${reminders.optString("server")}. Keep the topic private.")
                     if (topic.isNotEmpty()) Text(topic)
-                    PlannerField(topic, { topic = it }, "Topic (blank generates a private topic)")
+                    PlannerField(topic, { topic = it }, stringResource(R.string.plan_f_topic))
                     Row { Checkbox(enabled, { enabled = it }); Text(stringResource(R.string.plan_send_workout_reminders_through), Modifier.padding(top = 12.dp)) }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(enabled = !busy, onClick = {
@@ -607,7 +614,7 @@ private fun PlannerSettings(data: JSONObject, busy: Boolean, submit: (String, Li
                                     try {
                                         context.startActivity(Intent(Intent.ACTION_VIEW, uri))
                                     } catch (_: ActivityNotFoundException) {
-                                        android.widget.Toast.makeText(context, "Open the ntfy app and add this topic.", android.widget.Toast.LENGTH_LONG).show()
+                                        android.widget.Toast.makeText(context, Str.get(R.string.plan_ntfy_toast), android.widget.Toast.LENGTH_LONG).show()
                                     }
                                 }
                             }) { Text(stringResource(R.string.plan_open_topic_in_ntfy)) }
@@ -627,7 +634,7 @@ private fun PlannerSettings(data: JSONObject, busy: Boolean, submit: (String, Li
                     val choice = endpoints?.optString(i).orEmpty()
                     FilterChip(endpoint == choice, { endpoint = choice }, { Text(choice) })
                 }
-                PlannerField(model, { model = it }, "Model")
+                PlannerField(model, { model = it }, stringResource(R.string.plan_f_model))
                 Row {
                     Checkbox(webSearch, { webSearch = it }, enabled = data.optBoolean("search_available"))
                     Text(stringResource(R.string.plan_allow_public_web_search), Modifier.padding(top = 12.dp))

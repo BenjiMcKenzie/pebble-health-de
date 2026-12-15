@@ -27,6 +27,14 @@ object ServerText {
     fun briefingPage(key: String): String =
         briefingPages[key]?.let { Str.get(it) } ?: key.replaceFirstChar { it.uppercase() }
 
+    private val workoutStatuses = mapOf(
+        "planned" to R.string.status_planned, "skipped" to R.string.status_skipped, "rescheduled" to R.string.status_rescheduled,
+    )
+
+    /** Status of a planned workout; unknown values show the hub's text with a capital letter. */
+    fun workoutStatus(status: String): String =
+        workoutStatuses[status]?.let { Str.get(it) } ?: status.replaceFirstChar(Char::uppercase)
+
     /** Name of a readiness or sleep component. */
     fun component(key: String): String = components[key]?.let { Str.get(it) } ?: key.replace('_', ' ')
 
