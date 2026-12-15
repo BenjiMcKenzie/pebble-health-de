@@ -31,6 +31,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.res.stringResource
+import org.tdgs.ph.R
 import org.tdgs.ph.ui.Fmt
 import org.tdgs.ph.ui.components.Note
 import org.tdgs.ph.ui.components.Segmented
@@ -108,8 +110,8 @@ internal class WorkoutPlannerActivity : ComponentActivity() {
                 if (service == null) {
                     Scaffold { padding ->
                         Column(Modifier.padding(padding).padding(16.dp)) {
-                            Text("Connect your Pebble Health hub in Settings.")
-                            TextButton(onClick = ::finish) { Text("Back") }
+                            Text(stringResource(R.string.plan_connect_your_pebble_health))
+                            TextButton(onClick = ::finish) { Text(stringResource(R.string.common_back)) }
                         }
                     }
                 } else {
@@ -243,17 +245,17 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
         topBar = {
             Column {
                 TopAppBar(
-                    title = { Text("Workout planner") },
+                    title = { Text(stringResource(R.string.act_planner)) },
                     navigationIcon = {
-                        IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                        IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.common_back)) }
                     },
                     actions = {
                         if (data != null) Box {
                             IconButton(enabled = !busy, onClick = { accountMenu = true }) {
-                                Icon(Icons.Rounded.MoreVert, "Planner account")
+                                Icon(Icons.Rounded.MoreVert, stringResource(R.string.plan_planner_account))
                             }
                             DropdownMenu(accountMenu, { accountMenu = false }) {
-                                DropdownMenuItem(text = { Text("Sign out") }, onClick = {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.plan_sign_out)) }, onClick = {
                                     accountMenu = false
                                     run {
                                         api.logout()
@@ -314,7 +316,7 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
                         }
                     }
                 } else if (!busy) item {
-                    Button(onClick = { run { state = api.load() } }) { Text("Retry") }
+                    Button(onClick = { run { state = api.load() } }) { Text(stringResource(R.string.common_retry)) }
                 }
                 return@LazyColumn
             }
@@ -328,7 +330,7 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
                             export = { export.launch("workouts.ics") },
                         )
                     }
-                    if (historyError) item { Note("Some recorded workouts could not be loaded.") }
+                    if (historyError) item { Note(stringResource(R.string.plan_some_recorded_workouts_could)) }
                     val visible = calendar.filter {
                         when (calendarView) {
                             CalendarView.MONTH -> it.day == day
@@ -340,7 +342,7 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
                     val heading = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)
                     if (visible.isEmpty()) item {
                         PhCard {
-                            Text("No workouts this month", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.plan_no_workouts_this_month), style = MaterialTheme.typography.titleMedium)
                         }
                     }
                     visible.toSortedMap().forEach { (date, entries) ->
@@ -351,7 +353,7 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
                                     MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
                         }
                         if (entries.isEmpty()) item("empty-$date") {
-                            PhCard { Text("No workouts on this day.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            PhCard { Text(stringResource(R.string.plan_no_workouts_on_this), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }
                         items(entries, key = { "${it.recorded}-${it.data.optString("id")}" }) { entry ->
                             val workout = entry.data
@@ -411,12 +413,12 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
         }
     }
     delete?.let { workout ->
-        AlertDialog(onDismissRequest = { delete = null }, title = { Text("Delete workout?") },
+        AlertDialog(onDismissRequest = { delete = null }, title = { Text(stringResource(R.string.plan_delete_workout)) },
             text = { Text(workout.optString("title")) },
             confirmButton = { Button(enabled = !busy, onClick = {
                 send("delete", "id" to workout.optString("id"), done = { delete = null })
-            }) { Text("Delete") } },
-            dismissButton = { TextButton(onClick = { delete = null }) { Text("Cancel") } })
+            }) { Text(stringResource(R.string.common_delete)) } },
+            dismissButton = { TextButton(onClick = { delete = null }) { Text(stringResource(R.string.common_cancel)) } })
     }
 }
 
@@ -425,14 +427,14 @@ internal fun PlannerLogin(busy: Boolean, login: (String, String) -> Unit) {
     var user by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Sign in with your Pebble Health dashboard account.")
-        OutlinedTextField(user, { user = it }, label = { Text("Username") }, singleLine = true)
-        OutlinedTextField(password, { password = it }, label = { Text("Password") },
+        Text(stringResource(R.string.plan_sign_in_with_your))
+        OutlinedTextField(user, { user = it }, label = { Text(stringResource(R.string.plan_username)) }, singleLine = true)
+        OutlinedTextField(password, { password = it }, label = { Text(stringResource(R.string.plan_password)) },
             singleLine = true, visualTransformation = PasswordVisualTransformation())
         Button(enabled = !busy && user.isNotBlank() && password.isNotBlank(), onClick = {
             login(user, password)
             password = ""
-        }) { Text("Sign in") }
+        }) { Text(stringResource(R.string.plan_sign_in)) }
     }
 }
 
@@ -476,10 +478,10 @@ private fun EditWorkout(
     var duration by remember(item) { mutableStateOf(item.optInt("minutes", 30).toString()) }
     var details by remember(item) { mutableStateOf(item.optString("details")) }
     var status by remember(item) { mutableStateOf(item.optString("status", "planned")) }
-    AlertDialog(onDismissRequest = cancel, title = { Text(if (item.has("id")) "Edit workout" else "Add workout") },
+    AlertDialog(onDismissRequest = cancel, title = { Text(if (item.has("id")) stringResource(R.string.plan_edit_workout) else stringResource(R.string.plan_add_workout)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                OutlinedTextField(title, { title = it.take(120) }, label = { Text("Workout name") }, singleLine = true)
+                OutlinedTextField(title, { title = it.take(120) }, label = { Text(stringResource(R.string.plan_workout_name)) }, singleLine = true)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = { choosingDate = true }) {
                         Text(start.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)))
@@ -488,8 +490,8 @@ private fun EditWorkout(
                         Text(start.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)))
                     }
                 }
-                OutlinedTextField(duration, { duration = it.filter(Char::isDigit).take(3) }, label = { Text("Minutes") }, singleLine = true)
-                OutlinedTextField(details, { details = it.take(4000) }, label = { Text("Session details") }, minLines = 2)
+                OutlinedTextField(duration, { duration = it.filter(Char::isDigit).take(3) }, label = { Text(stringResource(R.string.metric_minutes)) }, singleLine = true)
+                OutlinedTextField(details, { details = it.take(4000) }, label = { Text(stringResource(R.string.plan_session_details)) }, minLines = 2)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     listOf("planned", "done", "skipped", "rescheduled").forEach { value ->
                         FilterChip(status == value, { status = value }, { Text(value.replaceFirstChar(Char::uppercase)) })
@@ -502,9 +504,9 @@ private fun EditWorkout(
                 onClick = {
                     save(listOf("id" to item.optString("id"), "title" to title, "start" to start.format(timestamp),
                         "minutes" to duration.toInt(), "details" to details, "status" to status))
-                }) { Text("Save") }
+                }) { Text(stringResource(R.string.common_save)) }
         },
-        dismissButton = { TextButton(onClick = cancel) { Text("Cancel") } })
+        dismissButton = { TextButton(onClick = cancel) { Text(stringResource(R.string.common_cancel)) } })
     if (choosingDate) {
         val picker = rememberDatePickerState(initialSelectedDateMillis =
             start.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
@@ -517,9 +519,9 @@ private fun EditWorkout(
                         start = date.atTime(start.toLocalTime())
                     }
                     choosingDate = false
-                }) { Text("Set date") }
+                }) { Text(stringResource(R.string.log_set_date)) }
             },
-            dismissButton = { TextButton(onClick = { choosingDate = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { choosingDate = false }) { Text(stringResource(R.string.common_cancel)) } },
         ) { DatePicker(picker) }
     }
     if (choosingTime) {
@@ -530,7 +532,7 @@ private fun EditWorkout(
         val picker = rememberTimePickerState(initialHour = start.hour, initialMinute = start.minute, is24Hour = is24Hour)
         AlertDialog(
             onDismissRequest = { choosingTime = false },
-            title = { Text("Workout time") },
+            title = { Text(stringResource(R.string.plan_workout_time)) },
             modifier = Modifier.padding(horizontal = 8.dp).widthIn(max = 560.dp).fillMaxWidth(),
             properties = DialogProperties(usePlatformDefaultWidth = false),
             text = {
@@ -542,9 +544,9 @@ private fun EditWorkout(
                 TextButton(onClick = {
                     start = start.toLocalDate().atTime(picker.hour, picker.minute)
                     choosingTime = false
-                }) { Text("Set time") }
+                }) { Text(stringResource(R.string.log_set_time)) }
             },
-            dismissButton = { TextButton(onClick = { choosingTime = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { choosingTime = false }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }
@@ -569,33 +571,33 @@ private fun PlannerSettings(data: JSONObject, busy: Boolean, submit: (String, Li
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         PhCard {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Goals and schedule", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.plan_goals_and_schedule), style = MaterialTheme.typography.titleMedium)
                 PlannerField(priorities, { priorities = it }, "Priorities")
                 PlannerField(activities, { activities = it }, "Activities and equipment")
                 PlannerField(goals, { goals = it }, "Goals")
                 PlannerField(availability, { availability = it }, "Availability")
                 PlannerField(timezone, { timezone = it }, "Timezone")
                 PlannerField(morning, { morning = it }, "Morning reminder (HH:MM)")
-                Row { Checkbox(followUp, { followUp = it }); Text("Follow up one hour after workouts", Modifier.padding(top = 12.dp)) }
+                Row { Checkbox(followUp, { followUp = it }); Text(stringResource(R.string.plan_follow_up_one_hour), Modifier.padding(top = 12.dp)) }
                 Button(enabled = !busy, onClick = {
                     submit("setup", listOf("priorities" to priorities, "activities" to activities, "goals" to goals,
                         "availability" to availability, "timezone" to timezone, "morning" to morning, "follow_up" to followUp))
-                }) { Text("Save setup") }
+                }) { Text(stringResource(R.string.plan_save_setup)) }
             }
         }
         PhCard {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("ntfy reminders", style = MaterialTheme.typography.titleMedium)
-                if (!reminders.optBoolean("available")) Text("ntfy is currently unavailable on the hub.")
+                Text(stringResource(R.string.plan_ntfy_reminders), style = MaterialTheme.typography.titleMedium)
+                if (!reminders.optBoolean("available")) Text(stringResource(R.string.plan_ntfy_is_currently_unavailable))
                 else {
                     Text("In ntfy, subscribe to this topic on ${reminders.optString("server")}. Keep the topic private.")
                     if (topic.isNotEmpty()) Text(topic)
                     PlannerField(topic, { topic = it }, "Topic (blank generates a private topic)")
-                    Row { Checkbox(enabled, { enabled = it }); Text("Send workout reminders through ntfy", Modifier.padding(top = 12.dp)) }
+                    Row { Checkbox(enabled, { enabled = it }); Text(stringResource(R.string.plan_send_workout_reminders_through), Modifier.padding(top = 12.dp)) }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(enabled = !busy, onClick = {
                             submit("ntfy_settings", listOf("enabled" to enabled, "topic" to topic))
-                        }) { Text("Save ntfy settings") }
+                        }) { Text(stringResource(R.string.plan_save_ntfy_settings)) }
                         val savedTopic = reminders.optString("topic")
                         if (savedTopic.isNotBlank()) {
                             TextButton(onClick = {
@@ -608,18 +610,18 @@ private fun PlannerSettings(data: JSONObject, busy: Boolean, submit: (String, Li
                                         android.widget.Toast.makeText(context, "Open the ntfy app and add this topic.", android.widget.Toast.LENGTH_LONG).show()
                                     }
                                 }
-                            }) { Text("Open topic in ntfy") }
+                            }) { Text(stringResource(R.string.plan_open_topic_in_ntfy)) }
                         }
                         TextButton(enabled = !busy && reminders.optBoolean("enabled"), onClick = {
                             submit("ntfy_test", emptyList())
-                        }) { Text("Send test notification") }
+                        }) { Text(stringResource(R.string.plan_send_test_notification)) }
                     }
                 }
             }
         }
         PhCard {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Trainer model and memory", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.plan_trainer_model_and_memory), style = MaterialTheme.typography.titleMedium)
                 val endpoints = data.optJSONArray("allowed_model_endpoints")
                 for (i in 0 until (endpoints?.length() ?: 0)) {
                     val choice = endpoints?.optString(i).orEmpty()
@@ -628,21 +630,21 @@ private fun PlannerSettings(data: JSONObject, busy: Boolean, submit: (String, Li
                 PlannerField(model, { model = it }, "Model")
                 Row {
                     Checkbox(webSearch, { webSearch = it }, enabled = data.optBoolean("search_available"))
-                    Text("Allow public web search", Modifier.padding(top = 12.dp))
+                    Text(stringResource(R.string.plan_allow_public_web_search), Modifier.padding(top = 12.dp))
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(enabled = !busy, onClick = {
                         submit("model_settings", listOf("base_url" to endpoint, "model" to model, "web_search" to webSearch))
-                    }) { Text("Save model settings") }
+                    }) { Text(stringResource(R.string.plan_save_model_settings)) }
                     TextButton(enabled = !busy, onClick = {
                         submit("test_model", listOf("base_url" to endpoint, "model" to model))
-                    }) { Text("Test connection") }
+                    }) { Text(stringResource(R.string.plan_test_connection)) }
                 }
                 val notes = data.optJSONArray("notes")
                 for (i in 0 until (notes?.length() ?: 0)) {
                     val note = notes?.optString(i).orEmpty()
                     Text(note)
-                    TextButton(enabled = !busy, onClick = { submit("forget_note", listOf("note" to note)) }) { Text("Remove saved note") }
+                    TextButton(enabled = !busy, onClick = { submit("forget_note", listOf("note" to note)) }) { Text(stringResource(R.string.plan_remove_saved_note)) }
                 }
             }
         }

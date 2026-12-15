@@ -442,4 +442,199 @@
         <item quantity="one">%1$d night</item>
         <item quantity="other">%1$d nights</item>
     </plurals>
+
+    <!-- WO -->
+    <string name="wo_record_workout">Record workout</string>
+    <string name="wo_view_recording">View recording</string>
+    <string name="wo_add_past_activity">Add past activity</string>
+    <string name="wo_add_past">Add past</string>
+    <string name="wo_history">History</string>
+    <string name="wo_workout_storage_is_unavailable">Workout storage is unavailable.</string>
+    <string name="wo_could_not_save_activity">Could not save activity.</string>
+    <string name="wo_phone_gps">Phone GPS</string>
+    <string name="wo_record_your_route_distance">Record your route, distance, pace and elevation.</string>
+    <string name="wo_stop_scan">Stop scan</string>
+    <string name="wo_find_chest_strap">Find chest strap</string>
+    <string name="wo_live_stats_on_pebble">Live stats on Pebble</string>
+    <string name="wo_opens_pebble_health_workout">Opens Pebble Health Workout on the watch when you start. Install it from Pebble Health Settings.</string>
+    <string name="wo_stop_waiting_for_watch">Stop waiting for watch</string>
+    <string name="wo_ready_for_watch_start">Ready for watch start</string>
+    <string name="wo_auto_open_live_display">Auto-open live display: On</string>
+    <string name="wo_enable_auto_open_live">Enable auto-open live display</string>
+    <string name="wo_allow_display_over_other">Allow Display over other apps in Android settings to open the live workout from your Pebble.</string>
+    <string name="wo_paused">" · Paused"</string>
+    <string name="wo_active_time">" · Active time"</string>
+    <string name="wo_sets_logged">Sets logged</string>
+    <string name="wo_watch_heart_rate">Watch heart rate</string>
+    <string name="wo_heart_rate_zone">Heart-rate zone</string>
+    <string name="wo_live_speed">Live speed</string>
+    <string name="wo_live_pace">Live pace</string>
+    <string name="wo_avg_speed">Avg speed</string>
+    <string name="wo_open_pebble_health_workout">Open Pebble Health Workout</string>
+    <string name="wo_map_appears_after_the">Map appears after the first usable GPS fix.</string>
+    <string name="wo_resume">Resume</string>
+    <string name="wo_pause">Pause</string>
+    <string name="wo_lap">Lap</string>
+    <string name="wo_finish_workout">Finish workout</string>
+    <string name="wo_finish_workout_2">Finish workout?</string>
+    <string name="wo_save_this_recording_to">Save this recording to your workout history.</string>
+    <string name="wo_discard_workout">Discard workout…</string>
+    <string name="wo_finish_and_save">Finish and save</string>
+    <string name="wo_keep_recording">Keep recording</string>
+    <string name="wo_discard_workout_2">Discard workout?</string>
+    <string name="wo_this_recording_and_its">This recording and its data will be deleted.</string>
+    <string name="wo_discard_workout_3">Discard workout</string>
+    <string name="wo_could_not_load_workout">Could not load workout history.</string>
+    <string name="wo_your_saved_workouts_will">Your saved workouts will appear here.</string>
+    <string name="wo_could_not_open_this">Could not open this workout.</string>
+    <string name="wo_saved_on_this_phone">Saved on this phone · Synced to dashboard</string>
+    <string name="wo_saved_on_this_phone_2">Saved on this phone</string>
+    <string name="wo_edit_activity">Edit activity</string>
+    <string name="wo_interrupted_recording">Interrupted recording</string>
+    <string name="wo_this_activity_has_no">This activity has no GPS samples. Turn on Phone GPS before starting a recording to get a map.</string>
+    <string name="wo_elapsed">Elapsed</string>
+    <string name="wo_est_calories">Est. calories</string>
+    <string name="wo_based_on_active_time">Based on active time and your logged weight.</string>
+    <string name="wo_ascent">Ascent</string>
+    <string name="wo_avg_heart_rate">Avg heart rate</string>
+    <string name="wo_peak_heart_rate">Peak heart rate</string>
+    <string name="wo_peak">Peak</string>
+    <string name="wo_export_chest_strap_csv">Export chest strap CSV</string>
+    <string name="wo_kilometre_splits">Kilometre splits</string>
+    <string name="wo_laps">Laps</string>
+    <string name="wo_strength_sets">Strength sets</string>
+    <string name="wo_notes">Notes</string>
+    <string name="wo_perceived_effort">Perceived effort</string>
+    <string name="wo_workout_queued_for_dashboard">Workout queued for dashboard sync.</string>
+    <string name="wo_sync_now">Sync now</string>
+    <string name="wo_save_gpx">Save GPX</string>
+    <string name="wo_delete_from_phone">Delete from phone</string>
+    <string name="wo_could_not_update_activity">Could not update activity.</string>
+    <string name="wo_delete_workout_from_phone">Delete workout from phone?</string>
+    <string name="wo_the_local_recording_route">The local recording, route and sensor samples will be removed.</string>
+    <string name="wo_could_not_delete_workout">Could not delete workout.</string>
+    <string name="wo_delete_workout">Delete workout</string>
+    <string name="wo_could_not_save_effort">Could not save effort.</string>
+    <string name="wo_easy">Easy</string>
+    <string name="wo_maximum">Maximum</string>
+    <string name="wo_save_effort">Save effort</string>
+    <string name="wo_clear_effort">Clear effort</string>
+    <string name="wo_heart_rate_zones">Heart-rate zones</string>
+    <string name="wo_maximum_heart_rate">Maximum heart rate</string>
+    <string name="wo_maximum_bpm">Maximum BPM</string>
+
+    <!-- STR -->
+    <string name="str_set_log">Set log</string>
+    <string name="str_favorites">Favorites</string>
+    <string name="str_find_exercise">Find exercise</string>
+    <string name="str_change_exercise">Change exercise</string>
+    <string name="str_remove_from_favorites">Remove from favorites</string>
+    <string name="str_add_to_favorites">Add to favorites</string>
+    <string name="str_you_have_five_favorites">You have five favorites. Select one to remove it first.</string>
+    <string name="str_sets_to_log">Sets to log</string>
+    <string name="str_reps_per_set">Reps per set</string>
+    <string name="str_weight_kg">Weight (kg)</string>
+    <string name="str_optional">Optional</string>
+    <string name="str_set_rest">Set rest</string>
+    <string name="str_dismiss">Dismiss</string>
+    <string name="str_cancel_rest">Cancel rest</string>
+    <string name="str_search_exercises">Search exercises</string>
+
+    <!-- LOG -->
+    <string name="log_name_optional">Name (optional)</string>
+    <string name="log_duration_in_minutes">Duration in minutes</string>
+    <string name="log_enter_1_2880_minutes">Enter 1–2880 minutes and a time that has already ended.</string>
+    <string name="log_distance_in_km_optional">Distance in km (optional)</string>
+    <string name="log_check_the_distance_for">Check the distance for this duration.</string>
+    <string name="log_notes_optional">Notes (optional)</string>
+    <string name="log_saving">Saving…</string>
+    <string name="log_save_activity">Save activity</string>
+    <string name="log_set_date">Set date</string>
+    <string name="log_start_time">Start time</string>
+    <string name="log_set_time">Set time</string>
+
+    <!-- REVIEW -->
+    <string name="review_trainer_review">Trainer review</string>
+    <string name="review_review_the_activity_minute">Review the activity minute by minute.</string>
+    <string name="review_trainer_uses_the_available">Trainer uses the available minute metrics and activity totals. Phone reviews share those metrics with your configured Trainer. Route coordinates, names, and notes stay on your phone.</string>
+    <string name="review_connect_your_pebble_health">Connect your Pebble Health hub to use Trainer.</string>
+    <string name="review_reviewing_activity">Reviewing activity…</string>
+    <string name="review_generate_review">Generate review</string>
+
+    <!-- UPLOAD -->
+    <string name="upload_connect_to_your_pebble">Connect to your Pebble Health dashboard first.</string>
+    <string name="upload_workout_sync_is_connected">Workout sync is connected. Saved workouts upload automatically.</string>
+    <string name="upload_checking_your_dashboard_session">Checking your dashboard session…</string>
+    <string name="upload_open_web_dashboard">Open web dashboard</string>
+
+    <!-- MAP -->
+    <string name="map_show_street_map">Show street map</string>
+    <string name="map_street_maps_request_tiles">Street maps request tiles for the visible area from OpenStreetMap.</string>
+    <string name="map_street_tiles_unavailable_or">Street tiles unavailable or loading</string>
+    <string name="map_openstreetmap_contributors">© OpenStreetMap contributors</string>
+    <string name="map_recenter">Recenter</string>
+    <string name="map_fit_route">Fit route</string>
+    <string name="map_hide_street_map">Hide street map</string>
+
+    <!-- INSTALL -->
+    <string name="install_install_a_pebble_phone">Install a Pebble phone app with PebbleKit 2 first.</string>
+    <string name="install_install_pebble_health_workout">Install Pebble Health Workout on Pebble</string>
+
+    <!-- WCHART -->
+    <string name="wchart_gps_route_north_up">GPS route, north up</string>
+    <string name="wchart_gps_route">GPS route</string>
+
+    <!-- PLAN -->
+    <string name="plan_connect_your_pebble_health">Connect your Pebble Health hub in Settings.</string>
+    <string name="plan_planner_account">Planner account</string>
+    <string name="plan_sign_out">Sign out</string>
+    <string name="plan_some_recorded_workouts_could">Some recorded workouts could not be loaded.</string>
+    <string name="plan_no_workouts_this_month">No workouts this month</string>
+    <string name="plan_no_workouts_on_this">No workouts on this day.</string>
+    <string name="plan_delete_workout">Delete workout?</string>
+    <string name="plan_sign_in_with_your">Sign in with your Pebble Health dashboard account.</string>
+    <string name="plan_username">Username</string>
+    <string name="plan_password">Password</string>
+    <string name="plan_sign_in">Sign in</string>
+    <string name="plan_edit_workout">Edit workout</string>
+    <string name="plan_add_workout">Add workout</string>
+    <string name="plan_workout_name">Workout name</string>
+    <string name="plan_session_details">Session details</string>
+    <string name="plan_workout_time">Workout time</string>
+    <string name="plan_goals_and_schedule">Goals and schedule</string>
+    <string name="plan_follow_up_one_hour">Follow up one hour after workouts</string>
+    <string name="plan_save_setup">Save setup</string>
+    <string name="plan_ntfy_reminders">ntfy reminders</string>
+    <string name="plan_ntfy_is_currently_unavailable">ntfy is currently unavailable on the hub.</string>
+    <string name="plan_send_workout_reminders_through">Send workout reminders through ntfy</string>
+    <string name="plan_save_ntfy_settings">Save ntfy settings</string>
+    <string name="plan_open_topic_in_ntfy">Open topic in ntfy</string>
+    <string name="plan_send_test_notification">Send test notification</string>
+    <string name="plan_trainer_model_and_memory">Trainer model and memory</string>
+    <string name="plan_allow_public_web_search">Allow public web search</string>
+    <string name="plan_save_model_settings">Save model settings</string>
+    <string name="plan_test_connection">Test connection</string>
+    <string name="plan_remove_saved_note">Remove saved note</string>
+
+    <!-- CAL -->
+    <string name="cal_calendar_actions">Calendar actions</string>
+    <string name="cal_export_calendar_ics">Export calendar (.ics)</string>
+    <string name="cal_workout_actions">Workout actions</string>
+    <string name="cal_ask_trainer">Ask Trainer</string>
+    <string name="cal_add_to_phone_calendar">Add to phone calendar</string>
+
+    <!-- TRAINER -->
+    <string name="trainer_training_assistant">Training assistant</string>
+    <string name="trainer_plan_your_next_workout">Plan your next workout</string>
+    <string name="trainer_ask_for_a_workout">Ask for a workout, adjust an existing session, or get suggestions based on your goals and recent activity.</string>
+    <string name="trainer_you">You</string>
+    <string name="trainer_trainer">Trainer</string>
+    <string name="trainer_proposed_plan">Proposed plan</string>
+    <string name="trainer_accept_plan">Accept plan</string>
+    <string name="trainer_clear_workout_context">Clear workout context</string>
+    <string name="trainer_trainer_is_currently_unavailable">Trainer is currently unavailable.</string>
+    <string name="trainer_message_trainer">Message Trainer</string>
+    <string name="trainer_send_message">Send message</string>
+    <string name="trainer_suggest_plans">Suggest plans</string>
+    <string name="trainer_propose_a_reschedule">Propose a reschedule</string>
 </resources>

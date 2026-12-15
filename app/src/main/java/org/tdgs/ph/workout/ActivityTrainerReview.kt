@@ -13,12 +13,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import org.tdgs.ph.R
 import org.tdgs.ph.data.Api
 import org.tdgs.ph.data.Repository
 import org.tdgs.ph.planner.PlannerApi
@@ -34,8 +36,8 @@ import org.tdgs.ph.ui.theme.LocalMetrics
 @Composable
 internal fun TrainerReviewEntry(open: () -> Unit) {
     PhCard(onClick = open) {
-        CardHeader("Trainer review", Icons.Rounded.AutoAwesome, LocalMetrics.current.sleep)
-        Note("Review the activity minute by minute.")
+        CardHeader(stringResource(R.string.review_trainer_review), Icons.Rounded.AutoAwesome, LocalMetrics.current.sleep)
+        Note(stringResource(R.string.review_review_the_activity_minute))
     }
 }
 
@@ -82,9 +84,9 @@ internal fun ActivityTrainerReview(
     BackHandler(onBack = back)
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("Trainer review") },
+            title = { Text(stringResource(R.string.review_trainer_review)) },
             navigationIcon = {
-                IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.common_back)) }
             },
         )
         LazyColumn(
@@ -95,13 +97,13 @@ internal fun ActivityTrainerReview(
             item { SectionTitle(title) }
             if (result == null) item {
                 PhCard {
-                    Note("Trainer uses the available minute metrics and activity totals. Phone reviews share those metrics with your configured Trainer. Route coordinates, names, and notes stay on your phone.")
+                    Note(stringResource(R.string.review_trainer_uses_the_available))
                     if (login && api != null) {
                         PlannerLogin(busy) { user, password ->
                             run { api.login(user, password); login = false }
                         }
                     } else if (api == null) {
-                        Note("Connect your Pebble Health hub to use Trainer.")
+                        Note(stringResource(R.string.review_connect_your_pebble_health))
                     } else {
                         Button(enabled = !busy, onClick = {
                             run {
@@ -110,7 +112,7 @@ internal fun ActivityTrainerReview(
                                 } else JSONObject().put("id", requireNotNull(hubId))
                                 result = api.activityReview(payload)
                             }
-                        }) { Text(if (busy) "Reviewing activity…" else "Generate review") }
+                        }) { Text(if (busy) stringResource(R.string.review_reviewing_activity) else stringResource(R.string.review_generate_review)) }
                     }
                     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }

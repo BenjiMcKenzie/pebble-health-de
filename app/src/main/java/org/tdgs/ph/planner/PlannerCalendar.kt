@@ -37,12 +37,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
+import org.tdgs.ph.R
 import org.tdgs.ph.ui.components.CardHeader
 import org.tdgs.ph.ui.components.Note
 import org.tdgs.ph.ui.components.PhCard
@@ -144,13 +146,13 @@ internal fun PlannerCalendarHeader(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Button(enabled = !busy, onClick = add, modifier = Modifier.weight(1f)) {
                 Icon(Icons.Rounded.Add, null, modifier = Modifier.size(18.dp))
-                Text("Add workout", Modifier.padding(start = 6.dp))
+                Text(stringResource(R.string.plan_add_workout), Modifier.padding(start = 6.dp))
             }
-            TextButton(onClick = { selectDay(today) }) { Text("Today") }
+            TextButton(onClick = { selectDay(today) }) { Text(stringResource(R.string.tab_today)) }
             Box {
-                IconButton(enabled = !busy, onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, "Calendar actions") }
+                IconButton(enabled = !busy, onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.cal_calendar_actions)) }
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem(text = { Text("Export calendar (.ics)") }, onClick = { menu = false; export() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.cal_export_calendar_ics)) }, onClick = { menu = false; export() })
                 }
             }
         }
@@ -237,14 +239,14 @@ internal fun CalendarWorkoutCard(
                 )
             }
             if (!entry.recorded) Box {
-                IconButton(enabled = !busy, onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, "Workout actions") }
+                IconButton(enabled = !busy, onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.cal_workout_actions)) }
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem(text = { Text("Edit workout") }, onClick = { menu = false; edit() })
-                    DropdownMenuItem(text = { Text("Ask Trainer") }, onClick = { menu = false; ask() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.plan_edit_workout)) }, onClick = { menu = false; edit() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.cal_ask_trainer)) }, onClick = { menu = false; ask() })
                     if (status !in setOf("skipped", "rescheduled")) {
-                        DropdownMenuItem(text = { Text("Add to phone calendar") }, onClick = { menu = false; addToPhone() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.cal_add_to_phone_calendar)) }, onClick = { menu = false; addToPhone() })
                     }
-                    DropdownMenuItem(text = { Text("Delete workout", color = MaterialTheme.colorScheme.error) },
+                    DropdownMenuItem(text = { Text(stringResource(R.string.wo_delete_workout), color = MaterialTheme.colorScheme.error) },
                         onClick = { menu = false; delete() })
                 }
             }
