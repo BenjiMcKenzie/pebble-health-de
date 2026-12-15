@@ -311,7 +311,7 @@ private fun LazyListScope.readinessDetail(d: Dashboard) {
             Spacer(Modifier.height(8.dp))
             r.components.forEach { c -> ComponentMeter(ServerText.component(c.key), c.score, m.readiness, c.detail, c.weight) }
             r.reason?.let { Note(it) }
-            r.missing.forEach { Note(stringResource(R.string.metric_missing, it)) }
+            r.missing.forEach { Note(stringResource(R.string.metric_missing, ServerText.component(it))) }
             Note(stringResource(if (r.stockEstimate) R.string.metric_readiness_note_stock else R.string.metric_readiness_note))
         }
     }

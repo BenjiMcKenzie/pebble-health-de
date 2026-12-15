@@ -603,7 +603,7 @@ private fun PlannerSettings(data: JSONObject, busy: Boolean, submit: (String, Li
                 Text(stringResource(R.string.plan_ntfy_reminders), style = MaterialTheme.typography.titleMedium)
                 if (!reminders.optBoolean("available")) Text(stringResource(R.string.plan_ntfy_is_currently_unavailable))
                 else {
-                    Text("In ntfy, subscribe to this topic on ${reminders.optString("server")}. Keep the topic private.")
+                    Text(stringResource(R.string.plan_ntfy_subscribe, reminders.optString("server")))
                     if (topic.isNotEmpty()) Text(topic)
                     PlannerField(topic, { topic = it }, stringResource(R.string.plan_f_topic))
                     Row { Checkbox(enabled, { enabled = it }); Text(stringResource(R.string.plan_send_workout_reminders_through), Modifier.padding(top = 12.dp)) }

@@ -841,4 +841,5 @@
     <string name="planner_bad_login">Invalid username or password.</string>
     <string name="planner_http_failed">Planner request failed (HTTP %1$d).</string>
     <string name="settings_language">Language</string>
+    <string name="plan_ntfy_subscribe">In ntfy, subscribe to this topic on %1$s. Keep the topic private.</string>
 </resources>

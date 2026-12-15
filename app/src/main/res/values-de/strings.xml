@@ -777,4 +777,5 @@
     <string name="planner_bad_login">Ungültiger Benutzername oder ungültiges Passwort.</string>
     <string name="planner_http_failed">Planer-Anfrage fehlgeschlagen (HTTP %1$d).</string>
     <string name="settings_language">Sprache</string>
+    <string name="plan_ntfy_subscribe">Abonniere in ntfy dieses Thema auf %1$s. Halte das Thema privat.</string>
 </resources>
