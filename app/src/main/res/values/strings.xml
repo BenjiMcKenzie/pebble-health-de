@@ -840,4 +840,5 @@
     <string name="planner_login_required">Sign in to your Pebble Health dashboard account.</string>
     <string name="planner_bad_login">Invalid username or password.</string>
     <string name="planner_http_failed">Planner request failed (HTTP %1$d).</string>
+    <string name="settings_language">Language</string>
 </resources>

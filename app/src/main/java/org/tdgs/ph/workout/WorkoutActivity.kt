@@ -7,8 +7,10 @@ import android.annotation.SuppressLint
 import android.bluetooth.BluetoothManager
 import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanResult
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import org.tdgs.ph.Lang
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -77,6 +79,10 @@ fun WorkoutEntry() {
 internal class WorkoutActivity : ComponentActivity() {
     private var screenVisible by mutableStateOf(false)
     private var watchSport by mutableStateOf<Sport?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(Lang.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

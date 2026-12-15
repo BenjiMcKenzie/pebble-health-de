@@ -776,4 +776,5 @@
     <string name="planner_login_required">Melde dich mit deinem Pebble-Health-Dashboard-Konto an.</string>
     <string name="planner_bad_login">Ungültiger Benutzername oder ungültiges Passwort.</string>
     <string name="planner_http_failed">Planer-Anfrage fehlgeschlagen (HTTP %1$d).</string>
+    <string name="settings_language">Sprache</string>
 </resources>

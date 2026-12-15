@@ -1,11 +1,13 @@
 package org.tdgs.ph.planner
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.CalendarContract
 import androidx.activity.ComponentActivity
+import org.tdgs.ph.Lang
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -98,6 +100,10 @@ private val workoutId = Regex("[a-f0-9]{32}")
 private fun body(vararg values: Pair<String, Any?>) = JSONObject(mapOf(*values))
 
 internal class WorkoutPlannerActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(Lang.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

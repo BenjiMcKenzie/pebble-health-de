@@ -38,6 +38,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.tdgs.ph.Lang
 import org.tdgs.ph.R
 import org.tdgs.ph.checkin.TrainerCheckInSettings
 import org.tdgs.ph.data.Api
@@ -111,6 +112,18 @@ fun SettingsScreen(repo: Repository) {
                 Segmented(listOf(stringResource(R.string.settings_theme_system), stringResource(R.string.settings_theme_dark),
                     stringResource(R.string.settings_theme_light)), modes.indexOf(prefs.theme).coerceAtLeast(0),
                     { scope.launch { repo.settings.setTheme(modes[it]) } })
+            }
+        }
+        item {
+            PhCard {
+                Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(bottom = 10.dp))
+                val tags = listOf("", "de", "en")
+                Segmented(listOf(stringResource(R.string.settings_theme_system), "Deutsch", "English"),
+                    tags.indexOf(Lang.current(context)).coerceAtLeast(0), {
+                        Lang.set(context, tags[it])
+                        // Android 13+ recreates the activity itself.
+                        if (android.os.Build.VERSION.SDK_INT < 33) (context as? android.app.Activity)?.recreate()
+                    })
             }
         }
         item {
