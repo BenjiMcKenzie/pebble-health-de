@@ -302,9 +302,9 @@ private fun PlannerScreen(api: PlannerApi, settingsFirst: Boolean, reminder: Str
                 TrainerComposer(
                     current, ready, busy, message, { message = it.take(3000) }, { selected = null },
                     send = { send("chat", "message" to message, "workout_id" to selected, done = { message = "" }) },
-                    suggest = { send("chat", "message" to "Suggest plans based on my saved setup and recent health.") },
+                    suggest = { send("chat", "message" to Str.get(R.string.plan_prompt_suggest)) },
                     reschedule = {
-                        send("chat", "message" to message.ifBlank { "Move this workout to another suitable day." },
+                        send("chat", "message" to message.ifBlank { Str.get(R.string.plan_prompt_reschedule) },
                             "workout_id" to selected, "reschedule" to true, done = { message = "" })
                     },
                 )

@@ -774,7 +774,7 @@ private fun Review(
                 if (selected == "Sets") item {
                     Text(stringResource(R.string.wo_strength_sets), style = MaterialTheme.typography.titleLarge)
                     detail.sets.forEachIndexed { index, set ->
-                        BreakdownRow("${index + 1}. ${set.exercise}", pluralStringResource(R.plurals.wo_reps, set.reps, set.reps) + (set.kg?.let { "  ·  $it kg" } ?: ""))
+                        BreakdownRow("${index + 1}. ${exerciseLabel(set.exercise)}", pluralStringResource(R.plurals.wo_reps, set.reps, set.reps) + (set.kg?.let { "  ·  $it kg" } ?: ""))
                     }
                 }
                 if (selected == "Overview") item { TrainerReviewEntry { showTrainerReview(true) } }
